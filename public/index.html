@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f7">
+  <meta name="description" content="IB Mathematics AA HL 向量几何。旋转三维图形，调整点、向量和平面，实时比较公式与几何关系。">
+  <title>AA HL 向量实验室</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="向量实验室首页"><span class="brand-mark" aria-hidden="true">⟋</span><span>向量实验室</span></a>
+      <nav class="site-nav" aria-label="站内导航">
+        <a href="./" aria-current="page">几何实验</a>
+        <a href="./practice.html">向量专项练习</a>
+        <a href="./practice.html?view=challenge">AA HL 综合难题</a>
+        <a href="./practice.html#learning">我的学习</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">三维向量几何</h1>
+        <p>旋转图形、修改参数，看看公式里的每个向量在图上的位置。</p>
+      </div>
+      <div class="choose">
+        <label for="example">IB 风格例题</label>
+        <div class="select-wrap"><select id="example"></select></div>
+      </div>
+    </section>
+    <nav class="topics" id="topics" aria-label="向量几何主题" role="tablist"></nav>
+    <div id="workbench" class="workbench" role="tabpanel">
+      <section class="formula-panel" aria-labelledby="formula-title">
+        <div class="formula-heading">
+          <h2 id="formula-title">通用公式</h2>
+          <p id="formula-context"></p>
+        </div>
+        <div id="formula-content" class="formula-content"></div>
+        <p id="formula-focus" class="formula-focus" aria-live="polite"></p>
+      </section>
+      <section class="card scene-card" aria-labelledby="scene-title">
+        <div class="card-head">
+          <div><h2 id="scene-title"></h2><p id="scene-subtitle" class="secondary"></p></div>
+          <button id="aux" type="button" class="flag" aria-pressed="true"><span aria-hidden="true"></span>辅助线</button>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="canvas" tabindex="0" aria-label="三维图形，使用方向键旋转、加减键缩放，按 0 恢复初始视角" aria-describedby="scene-description"></canvas>
+          <div class="view-controls" id="views" aria-label="设置视角">
+            <button type="button" data-view="iso" aria-pressed="true">斜视</button>
+            <button type="button" data-view="xy" aria-pressed="false">XY</button>
+            <button type="button" data-view="xz" aria-pressed="false">XZ</button>
+            <button type="button" data-view="yz" aria-pressed="false">YZ</button>
+          </div>
+          <div id="axis-indicator" aria-hidden="true"></div>
+          <p class="stage-hint">拖动旋转 · 滚轮缩放</p>
+        </div>
+        <div id="legend" class="legend" aria-label="图例。点击以突出显示"></div>
+        <p id="scene-description" class="scene-description"></p>
+      </section>
+      <section class="card controls-card" aria-labelledby="calc-title">
+        <div class="card-head"><div><h2 id="calc-title">实时计算</h2><p class="secondary">Live calculation</p></div></div>
+        <div id="result" class="result" aria-live="polite"></div>
+        <div class="parameter-head"><h3>调整参数</h3><button id="reset" class="reset" type="button">恢复例题参数</button></div>
+        <form id="parameters" autocomplete="off"></form>
+        <p id="input-error" class="input-error" role="status" hidden></p>
+      </section>
+      <section class="card lesson-card" aria-label="例题及计算过程">
+        <article>
+          <p class="eyebrow">IB 风格例题</p>
+          <h2 id="problem-title"></h2>
+          <p id="problem" class="problem"></p>
+          <p id="problem-state" class="secondary" hidden>当前参数已修改。</p>
+          <section id="lesson-videos" aria-label="本题视频讲解"></section>
+        </article>
+        <article>
+          <h2 id="steps-title">代入计算</h2>
+          <ol id="steps"></ol>
+          <details id="reason" class="reason" hidden>
+            <summary>公式原理</summary>
+            <div id="proof" class="proof"></div>
+          </details>
+        </article>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f7">
+  <meta name="description" content="IB 数学 AA HL 向量练习。按知识点练习，查看成绩、用时和错题。">
+  <title>向量专项练习 · AA HL 向量实验室</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./practice.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="向量实验室首页"><span class="brand-mark" aria-hidden="true">⟋</span><span>向量实验室</span></a>
+      <nav class="site-nav" aria-label="站内导航">
+        <a href="./">几何实验</a>
+        <a id="practice-link" href="./practice.html" aria-current="page">向量专项练习</a>
+        <a id="challenge-link" href="#challenge">AA HL 综合难题</a>
+        <a id="learning-link" href="#learning">我的学习</a>
+      </nav>
+    </div>
+  </header>
+  <main class="practice-main">
+    <div class="practice-intro">
+      <div><h1 id="page-title">向量专项练习</h1><p>IB Mathematics AA HL</p></div>
+      <div class="account" id="account" hidden>
+        <span id="account-name"></span>
+        <a href="/signout-with-chatgpt?return_to=%2Fpractice.html" target="_top">退出</a>
+      </div>
+    </div>
+    <div id="app-status" class="card practice-message" role="status">
+      <span id="app-message">正在读取练习记录…</span>
+      <a id="signin" href="/signin-with-chatgpt?return_to=%2Fpractice.html" target="_top" hidden>使用 ChatGPT 登录</a>
+      <button id="retry" class="practice-button" type="button" hidden>重试</button>
+    </div>
+
+    <div id="resume" class="card resume-card" hidden>
+      <div><h2>继续上次练习</h2><p id="resume-text" class="secondary"></p></div>
+      <div class="attempt-tools">
+        <button id="end-from-setup" class="practice-button" type="button">结束本组</button>
+        <button id="resume-button" class="practice-button primary" type="button">继续答题</button>
+      </div>
+    </div>
+    <section id="setup" hidden aria-labelledby="setup-title">
+      <div class="card practice-setup">
+        <h2 id="setup-title" tabindex="-1">选择题组</h2>
+        <div id="setup-settings">
+          <div id="practice-settings" class="practice-settings">
+            <label for="language">题干语言
+              <select id="language"><option value="zh">中文题干</option><option value="en">英文题干 · 中文解析</option></select>
+            </label>
+            <label for="timer-kind">计时方式
+              <select id="timer-kind"><option value="study">日常练习 · 可暂停</option><option value="exam">考试模拟 · 连续计时</option></select>
+            </label>
+          </div>
+        </div>
+        <div class="set-list" id="sets"></div>
+        <p class="practice-note">最终答案正确得满分。带步骤栏的小问可单独拿步骤分。</p>
+        <details id="legacy-import" class="legacy-import" hidden>
+          <summary>导入此浏览器的旧版记录</summary>
+          <p class="secondary">确认旧记录是你的，再导入当前账号。旧版只保留最近一次。</p>
+          <button id="import-record" class="practice-button" type="button">导入我的记录</button>
+        </details>
+      </div>
+    </section>
+    <section id="challenge" hidden aria-labelledby="challenge-title">
+      <div class="card challenge-controls">
+        <div class="section-heading">
+          <div>
+            <h2 id="challenge-title" tabindex="-1">挑一道难题</h2>
+            <p id="challenge-count" class="secondary" aria-live="polite"></p>
+          </div>
+          <button class="practice-button primary" id="draw-challenge" type="button">抽一道</button>
+        </div>
+        <div id="challenge-settings"></div>
+        <div class="challenge-filters">
+          <label for="challenge-chapter" class="topic-select">章节
+            <select id="challenge-chapter"></select>
+          </label>
+          <div>
+            <span class="challenge-filter-label" id="challenge-format-label">题型</span>
+            <div id="challenge-formats" class="challenge-formats" role="group" aria-labelledby="challenge-format-label">
+              <button class="practice-button" type="button" data-format="" aria-pressed="true">全部</button>
+              <button class="practice-button" type="button" data-format="short" aria-pressed="false">短题</button>
+              <button class="practice-button" type="button" data-format="long" aria-pressed="false">多问长题</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="challenge-list" class="challenge-list"></div>
+    </section>
+    <section id="attempt" hidden aria-labelledby="question-title">
+      <div class="card attempt-bar">
+        <div><p id="attempt-name"></p><div id="progress-label" class="secondary"></div></div>
+        <div class="attempt-tools">
+          <div class="clock"><span id="timer-label">用时</span><output id="timer" aria-live="off"></output></div>
+          <button class="practice-button" id="leave" type="button">保存并暂停</button>
+          <button class="practice-button" id="end-from-attempt" type="button">结束本组</button>
+        </div>
+      </div>
+      <div class="draft-status">
+        <span id="draft-message" role="status"></span>
+        <button id="retry-save" class="practice-button" type="button" hidden>重试保存</button>
+        <button id="reload-draft" class="practice-button" type="button" hidden>载入最新进度</button>
+      </div>
+      <nav class="question-nav" id="question-nav" aria-label="跳转题目"></nav>
+      <form class="card question-card" id="question-form" autocomplete="off">
+        <div id="question-body"></div>
+        <div class="question-actions">
+          <button class="practice-button" id="previous" type="button">上一题</button>
+          <button class="practice-button" id="next" type="button">下一题</button>
+          <button class="practice-button primary" id="submit-attempt" type="submit">交卷</button>
+        </div>
+        <div id="confirm-submit" class="submit-note" role="group" aria-label="确认交卷" hidden>
+          <p id="submit-note"></p>
+          <button class="practice-button" id="keep-working" type="button">继续答题</button>
+          <button class="practice-button primary" id="finish" type="button">确认交卷</button>
+        </div>
+      </form>
+    </section>
+    <section id="results" hidden aria-labelledby="results-title">
+      <div class="card score-card">
+        <div><h2 id="results-title" tabindex="-1">练习结果</h2><p id="score-set" class="secondary"></p></div>
+        <dl id="summary-scores"></dl>
+        <div class="score-actions"><a id="again-link" class="practice-button primary" href="./practice.html">再练一组</a><a class="practice-button" href="#mistakes">错题本</a></div>
+      </div>
+      <div class="reviews" id="reviews"></div>
+    </section>
+    <section id="learning" hidden aria-label="我的学习">
+      <nav class="learning-nav" aria-label="我的学习">
+        <a href="#learning" id="profile-link">知识点分析</a>
+        <a href="#history" id="history-link">历史成绩</a>
+        <a href="#mistakes" id="mistakes-link">错题本</a>
+      </nav>
+      <div id="profile-panel" hidden>
+        <div class="card learning-card">
+          <div class="section-heading">
+            <div><h2 tabindex="-1">知识点分析</h2><p id="profile-summary" class="secondary"></p></div>
+            <button id="start-recommended" class="practice-button primary" type="button">开始自适应练习</button>
+          </div>
+          <div id="skill-list" class="skill-list"></div>
+          <p class="practice-note">同一道题多次考到一个步骤时，相关小问中已作答的部分须全部正确，才算这道题的该步骤正确。每个步骤积累 3 道不同题目后才判断是否需要补练。</p>
+        </div>
+      </div>
+      <div id="history-panel" class="card learning-card" hidden>
+        <div class="section-heading"><h2 tabindex="-1">历史成绩</h2><p id="history-summary" class="secondary"></p></div>
+        <div id="history-list" class="history-list"></div>
+        <button id="more-history" class="practice-button more" type="button" hidden>更多成绩</button>
+      </div>
+      <div id="mistakes-panel" class="card learning-card" hidden>
+        <div class="section-heading">
+          <div><h2 tabindex="-1">错题本</h2><p id="mistake-summary" class="secondary"></p></div>
+          <div class="mistake-filters" aria-label="筛选错题">
+            <button id="filter-open" class="practice-button" type="button" aria-pressed="true">待重做</button>
+            <button id="filter-due" class="practice-button" type="button" aria-pressed="false">到期复测</button>
+            <button id="filter-resolved" class="practice-button" type="button" aria-pressed="false">已订正</button>
+          </div>
+        </div>
+        <div id="mistake-list" class="mistake-list"></div>
+        <button id="more-mistakes" class="practice-button more" type="button" hidden>更多错题</button>
+      </div>
+    </section>
+    <dialog id="end-dialog" aria-labelledby="end-title">
+      <h2 id="end-title">结束这组练习？</h2>
+      <p>本组作答和用时将从练习统计中略过，结束后可以开始新题。</p>
+      <div class="dialog-actions">
+        <button class="practice-button" id="cancel-end" type="button" autofocus>继续保留</button>
+        <button class="practice-button primary" id="confirm-end" type="button">确认结束</button>
+      </div>
+      <p id="end-error" class="secondary" role="status"></p>
+    </dialog>
+  </main>
+  <script type="module" src="./practice.mjs"></script>
+</body>
+</html>
